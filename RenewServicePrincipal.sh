@@ -32,8 +32,10 @@ if [ -z "$new_password" ]; then
 fi
 
 cp "$config_file" "${config_file}.bak"
+chmod 600 "${config_file}.bak"
 
 sed -i "s|^sp_password=.*|sp_password=\"${new_password}\"|" "$config_file"
+chmod 600 "$config_file"
 
 echo "Updated sp_password in $config_file (backup at ${config_file}.bak)"
 echo "Done."

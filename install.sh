@@ -11,6 +11,8 @@ mkdir -p /etc/Backup2Azure
 if [ ! -f "/etc/Backup2Azure/backup2azure.conf" ]; then
   cp backup2azure.conf /etc/Backup2Azure/
 fi
+#Restrict access — the config file contains the service principal client secret
+chmod 600 /etc/Backup2Azure/backup2azure.conf
 
 #Copy executable script
 mkdir -p /opt/Backup2Azure
