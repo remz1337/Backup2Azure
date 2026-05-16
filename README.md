@@ -17,11 +17,7 @@ By default, this will look for Proxmox LXC/VM backups (`vzdump*.zst`) and PVE ho
    - `container_name` --> Azure storage container name
    - `search_dir` --> local directory containing the files to upload (can be a mounted directory)
    - `tier` --> Azure storage tier to use (**ARCHIVE**, **COLD** or **HOT**)
-5. Run `CreateServicePrincipal.sh <YourAzureSubscriptionId> <YourAzureStorageResourceGroup>` to create a service principal that the script will use to authenticate
-6. Add the service principal details to `/etc/Backup2Azure/backup2azure.conf`
-   - `sp_app_id` --> Service principal application ID
-   - `sp_password` --> Service principal password
-   - `sp_tenant_id` --> Service principal tenant ID
+5. Run `CreateServicePrincipal.sh <YourAzureSubscriptionId> <YourAzureStorageResourceGroup>` to create a service principal that the script will use to authenticate. The script logs you in interactively, creates the SP, and writes `sp_app_id`, `sp_password`, and `sp_tenant_id` into `/etc/Backup2Azure/backup2azure.conf` automatically.
 
 ## Renewing the service principal secret
 
