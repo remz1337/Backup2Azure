@@ -49,7 +49,10 @@ backups_file_pattern=vzdump*.zst
 start=$(date +%s)
 
 #Token expires after 90 of inactivity. Use a different scheduled (monthly) job to keep login alive
-az login --service-principal -u ${sp_app_id}  -p ${sp_password} --tenant ${sp_tenant_id}
+if ! az login --service-principal -u ${sp_app_id} -p ${sp_password} --tenant ${sp_tenant_id}; then
+    echo "Azure login failed. Check service principal credentials in /etc/Backup2Azure/backup2azure.conf (client secret may have expired)."
+    exit 1
+fi
 
 #az storage blob upload-batch -d $container_name --account-name $account_name --auth-mode login -s $search_dir --pattern $file_pattern --tier $tier --overwrite false >> $logfile 2>&1
 
