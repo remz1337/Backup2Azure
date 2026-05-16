@@ -53,34 +53,12 @@ EOF
 
 systemctl enable -q --now backup2azure.timer
 
-#Installing keepalive service for login token
-cat <<EOF >/etc/systemd/system/azlogin.timer
-[Unit]
-Description=Azure Login keepalive timer
-Requires=azlogin.service
-
-[Timer]
-Unit=azlogin.service
-OnCalendar=monthly
-Persistent=true
-
-[Install]
-WantedBy=timers.target
-EOF
-
-cat <<EOF >/etc/systemd/system/azlogin.service
-[Unit]
-Description=Azure Login keepalive service
-After=network.target
-Wants=azlogin.timer
-
-[Service]
-Type=oneshot
-EnvironmentFile=/etc/Backup2Azure/backup2azure.conf
-ExecStart=/bin/bash -c 'az login --service-principal -u \${sp_app_id}  -p \${sp_password} --tenant \${sp_tenant_id}'
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-systemctl enable -q --now azlogin.timer
+#Clean up the legacy azlogin keepalive units if they're present from an earlier install.
+#AzUpload.sh logs in fresh each run, so a keepalive serves no purpose.
+for unit in azlogin.timer azlogin.service; do
+  if systemctl list-unit-files "$unit" >/dev/null 2>&1 && systemctl is-enabled -q "$unit" 2>/dev/null; then
+    systemctl disable -q --now "$unit" || true
+  fi
+  rm -f "/etc/systemd/system/$unit"
+done
+systemctl daemon-reload
