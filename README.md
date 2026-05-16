@@ -13,12 +13,20 @@ By default, this will look for Proxmox LXC/VM backups (`vzdump*.zst`) and PVE ho
 2. Run `install_deps.sh`
 3. Run `install.sh`
 4. Configure `/etc/Backup2Azure/backup2azure.conf`
-- `account_name` --> Azure storage account name
-- `container_name` --> Azure storage container name
-- `search_dir` --> local directory containing the files to upload (can be a mounted directory)
-- `tier` --> Azure storage tier to use (**ARCHIVE**, **COLD** or **HOT**)
-6. Run `CreateServicePrincipale.sh <YourAzureSubscriptionId> <YourAzureStorageResourceGroup>` to create a service principal that the script will use to authenticate 
-7. Add the service principal details to `/etc/Backup2Azure/backup2azure.conf`
-- `sp_app_id` --> Service principal application ID
-- `sp_password` --> Service principal password
-- `sp_tenant_id` --> Service principal tenant ID
+   - `account_name` --> Azure storage account name
+   - `container_name` --> Azure storage container name
+   - `search_dir` --> local directory containing the files to upload (can be a mounted directory)
+   - `tier` --> Azure storage tier to use (**ARCHIVE**, **COLD** or **HOT**)
+5. Run `CreateServicePrincipal.sh <YourAzureSubscriptionId> <YourAzureStorageResourceGroup>` to create a service principal that the script will use to authenticate
+6. Add the service principal details to `/etc/Backup2Azure/backup2azure.conf`
+   - `sp_app_id` --> Service principal application ID
+   - `sp_password` --> Service principal password
+   - `sp_tenant_id` --> Service principal tenant ID
+
+## Renewing the service principal secret
+
+Service principal client secrets expire (typically after 1–2 years). When `AzUpload.sh` fails with `AADSTS7000222: The provided client secret keys for app ... are expired`, run `RenewServicePrincipal.sh` on the host. It will:
+
+1. Prompt you to log in interactively with `az login`.
+2. Reset the SP credential for another 2 years.
+3. Back up the existing config to `/etc/Backup2Azure/backup2azure.conf.bak` and update `sp_password` in place.

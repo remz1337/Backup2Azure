@@ -1,4 +1,10 @@
 #!/bin/bash
+set -euo pipefail
+
+if [ "$EUID" -ne 0 ]; then
+  echo "install.sh must be run as root"
+  exit 1
+fi
 
 #Copy default config file if it doesn't exists
 mkdir -p /etc/Backup2Azure

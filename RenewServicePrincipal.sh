@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 echo "Renewing service principal client secret"
 
@@ -11,7 +12,7 @@ fi
 
 source "$config_file"
 
-if [ -z "$sp_app_id" ]; then
+if [ -z "${sp_app_id:-}" ]; then
   echo "Missing sp_app_id in $config_file"
   exit 1
 fi
