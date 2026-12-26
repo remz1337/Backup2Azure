@@ -1,7 +1,7 @@
 # Backup2Azure
 Small script to upload a set of files to Azure Blob Storage (using the Azure CLI). Storage tier can be configured. Tested with Debian and Ubuntu
 
-By default, this will look for Proxmox LXC/VM backups (`vzdump*.zst`) and PVE host config backups (`pve-host*.zst`) and upload to your Azure storage container every 3 months. **It will not overwrite already uploaded backups**. Setting up a retention policy in your container is recommended (eg. 1 year)
+By default, this will look for Proxmox LXC/VM backups (`vzdump*.zst`) and PVE host config backups (`pve-host*.zst`) and upload to your Azure storage container at 01:00 on February, May, August, and November 15th, using the system's timezone. Missed runs are caught up because the timer uses `Persistent=true`. **Both archive patterns must have matching files or the run fails.** Each upload gets up to three attempts, with five-second delays between attempts. The script emails the result and exit code with the log attached. **It will not overwrite already uploaded backups**. Setting up a retention policy in your container is recommended (eg. 1 year)
 
 ## Requirements
 - An active [Azure](https://azure.microsoft.com/en-us/) account

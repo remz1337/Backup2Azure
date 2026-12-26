@@ -16,7 +16,7 @@ chmod 600 /etc/Backup2Azure/backup2azure.conf
 
 #Copy executable script
 mkdir -p /opt/Backup2Azure
-cp AzUpload.sh /opt/Backup2Azure/AzUpload.sh
+install -o root -g root -m 0755 AzUpload.sh /opt/Backup2Azure/AzUpload.sh
 
 #Create backup upload service
 cat <<EOF >/etc/systemd/system/backup2azure.timer
@@ -27,7 +27,7 @@ Description=Backup2Azure timer
 Unit=backup2azure.service
 #Every 3 months
 #OnCalendar=quarterly
-OnCalendar=Mon 02,05,08,11-01..07 00:00:00
+OnCalendar=*-02,05,08,11-15 01:00:00
 Persistent=true
 
 [Install]
